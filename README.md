@@ -25,7 +25,8 @@ You need Android 7.0 or later, Bluetooth, and an account from a college that use
 1. Open the downloaded file. If Android asks, allow your browser to install apps.
 2. If you have an older version, open its Outbox and let everything sync. Then uninstall it.
 3. Install the new app, sign in, and allow Bluetooth, location and notifications.
-4. Students: if a mark is refused as "another phone", ask a staff member to use **Reset phone binding** on your account. This is needed once, because 4.3.0 introduces a new permanent signing key.
+4. Students who used an older version: sign-in will say your account is locked to your original device. Ask a staff member to use **Reset phone binding** on your account, then sign in again. This is needed once, because 4.3.0 introduces a new permanent signing key.
+5. Students: register your face again while you have internet. Face data is stored only on the phone, so uninstalling removes it.
 
 Teachers and students in the same class must both use 4.3.0. Older versions cannot find its classes.
 

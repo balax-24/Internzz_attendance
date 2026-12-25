@@ -20,7 +20,8 @@ Smart Attend is now two apps: **Internzz Campus** for students and parents, and 
 **Before you update**
 - Uninstall older versions first. This version uses a new permanent signing key.
 - Teachers and students must update together.
-- Staff may need to use **Reset phone binding** once for each student.
+- Staff need to use **Reset phone binding** once for each student who used an older version, or that student cannot sign in.
+- Students need to register their face again, with internet.
 
 ## 4.1.2 (2 May 2026)
 
