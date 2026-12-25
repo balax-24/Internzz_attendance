@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.3.1 (pre-release, 25 December 2026)
+
+**Fixed**
+- The student app could find a class that had already ended.
+- After a class was cancelled and started again, a student could see "Already saved" and could not mark the new class.
+- Face bypass stayed on for the teacher's next class. It now lasts for one class only.
+- The Outbox did not count items that were being retried.
+
+**Updating from 4.3.0:** install over it. You stay signed in.
+
 ## 4.3.0 (pre-release, 25 December 2026)
 
 Smart Attend is now two apps: **Internzz Campus** for students and parents, and **Internzz Management** for staff, admins and owners.

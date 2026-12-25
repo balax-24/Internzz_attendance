@@ -10,25 +10,29 @@ Smart Attend takes college attendance over Bluetooth. A teacher starts a class, 
 
 ## Download
 
-Smart Attend is two apps. Version 4.3.0 is a **pre-release** for testing.
+Smart Attend is two apps. Version 4.3.1 is a **pre-release** for testing.
 
 | App | For | Most phones (64-bit) | Older phones (32-bit) |
 |---|---|---|---|
-| **Internzz Campus** | Students and parents | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Campus-4.3.0-arm64.apk) | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Campus-4.3.0-arm32.apk) |
-| **Internzz Management** | Staff, admins and owners | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Management-4.3.0-arm64.apk) | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Management-4.3.0-arm32.apk) |
+| **Internzz Campus** | Students and parents | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Campus-4.3.1-arm64.apk) | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Campus-4.3.1-arm32.apk) |
+| **Internzz Management** | Staff, admins and owners | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Management-4.3.1-arm64.apk) | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Management-4.3.1-arm32.apk) |
 
 You need Android 7.0 or later, Bluetooth, and an account from a college that uses Smart Attend.
 
 <details>
 <summary><b>Installing, or moving from an older version</b></summary>
 
+**If you have 4.3.0:** open the downloaded file and update. You stay signed in, and nothing below is needed.
+
+**New phone, or a version before 4.3.0:**
+
 1. Open the downloaded file. If Android asks, allow your browser to install apps.
 2. If you have an older version, open its Outbox and let everything sync. Then uninstall it.
 3. Install the new app, sign in, and allow Bluetooth, location and notifications.
-4. Students who used an older version: sign-in will say your account is locked to your original device. Ask a staff member to use **Reset phone binding** on your account, then sign in again. This is needed once, because 4.3.0 introduces a new permanent signing key.
+4. Students who used an older version: sign-in will say your account is locked to your original device. Ask a staff member to use **Reset phone binding** on your account, then sign in again. This is needed once, because 4.3.0 introduced a new permanent signing key.
 5. Students: register your face again while you have internet. Face data is stored only on the phone, so uninstalling removes it.
 
-Teachers and students in the same class must both use 4.3.0. Older versions cannot find its classes.
+Teachers and students in the same class must both use 4.3.0 or later. Older versions cannot find their classes. Use 4.3.1 where you can, because it fixes marking problems in 4.3.0.
 
 </details>
 
@@ -94,7 +98,7 @@ Marks received over Bluetooth are labelled "via Bluetooth" on the teacher's scre
 
 ## Testing status
 
-Version 4.3.0 passes 131 automated tests. The offline class flow was also tested on a Samsung phone in airplane mode, with a laptop acting as the second device.
+Version 4.3.1 passes 140 automated tests. The offline class flow was also tested on a Samsung phone in airplane mode, with a laptop acting as the second device.
 
 Still to be tested: a full class syncing to the live server, a face-verified mark on this version, a classroom with many phones, and iPhone.
 
