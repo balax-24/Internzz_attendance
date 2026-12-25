@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Attend: college attendance that works without internet</title>
+<meta name="description" content="Students mark attendance over Bluetooth and the teacher sees each name appear, with or without internet. Watch a class run, then try the Android apps.">
+<link rel="canonical" href="https://balax-24.github.io/Internzz_attendance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Attend: college attendance that works without internet">
+<meta property="og:description" content="Watch a class mark attendance over Bluetooth, with no internet.">
+<meta property="og:url" content="https://balax-24.github.io/Internzz_attendance/">
+<meta property="og:image" content="https://balax-24.github.io/Internzz_attendance/assets/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Outfit:wght@700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v.5M15 10v.5M9 14.5a4.2 4.2 0 0 0 6 0"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 6.5A9 9 0 0 1 18 6.5M4.5 11a8 8 0 0 1 15 0M8 19.5c-1-1.8-1.5-3.6-1.5-5.5a5.5 5.5 0 0 1 11 0v1M12 21c-1.700-2.200-2.500-4.500-2.500-7a2.500 2.500 0 0 1 5 0c0 2.200.8 4 2.300 5.200"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.900 3.400-6 7-6s6.400 2.100 7 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500 12 5l8 6.500V20h-5.500v-5h-5v5H4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="2.500"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.500"/><path d="M8 9h4M8 13h3M13.500 14l1.700 1.700L18 12.500"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="m4 17 5-6 4 3.500L20 6M4 21h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 5.500v13M15.500 5.500v13"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.500 15.500a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4-2.300M19 12a10 10 0 0 0-5-2.700M12 19h.01"/></symbol>
+</svg>
+
+<header class="hero">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="#top" id="top"><img src="assets/icon.png" alt="" width="36" height="36">Smart Attend</a>
+    <ul>
+      <li><a href="#classroom">In class</a></li>
+      <li><a href="#checks">Proxy checks</a></li>
+      <li><a href="#people">Who it's for</a></li>
+      <li><a href="https://github.com/balax-24/Internzz_attendance">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid wrap">
+    <div class="pitch">
+      <h1>Attendance that works without internet</h1>
+      <p>Students mark themselves present over Bluetooth, and the teacher sees each name appear. The records sync when a phone is back online.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="#download">Download for Android</a>
+        <button class="btn btn-line" id="demo-toggle" type="button"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause demo</span></button>
+      </div>
+      <div class="caption">
+        <ol class="ticks" id="ticks" aria-hidden="true"></ol>
+        <p id="caption">Both phones are in airplane mode. The teacher starts the class.</p>
+      </div>
+    </div>
+
+    <div class="demo" id="demo" role="group" aria-label="Demo of a teacher's phone and a student's phone during a class">
+      <figure class="device">
+        <figcaption>Teacher's phone</figcaption>
+        <div class="phone"><div class="screen">
+          <div class="bar"><span>10:04</span><svg aria-hidden="true"><use href="#i-radio"/></svg></div>
+          <div class="offline"><svg aria-hidden="true"><use href="#i-offline"/></svg>Offline mode</div>
+          <p class="hello">Hi, Professor!</p>
+          <div class="live" id="t-card">
+            <div><b id="t-title">Ready to Broadcast</b><span id="t-sub">Tap to start the class</span><i id="t-pill" hidden>Face required</i></div>
+            <button id="t-start" type="button" aria-label="Start the class in the demo"><svg aria-hidden="true"><use href="#i-radio"/></svg></button>
+          </div>
+          <div class="tracker"><div><b>Live Attendance</b><span id="t-count">Class not started</span></div><strong id="t-total">0/4</strong></div>
+          <ul class="roster" id="roster"></ul>
+          <div class="tabs" aria-hidden="true"><span class="now"><svg><use href="#i-radio"/></svg>Live Class</span><span><svg><use href="#i-cal"/></svg>Timetable</span><span><svg><use href="#i-list"/></svg>Approvals</span><span><svg><use href="#i-person"/></svg>Profile</span></div>
+        </div></div>
+      </figure>
+
+      <div class="lane" id="lane" aria-hidden="true"><span>Bluetooth</span><i id="pulse"></i></div>
+
+      <figure class="device">
+        <figcaption>Student's phone</figcaption>
+        <div class="phone"><div class="screen">
+          <div class="bar"><span>10:04</span><svg aria-hidden="true"><use href="#i-radio"/></svg></div>
+          <div class="offline"><svg aria-hidden="true"><use href="#i-offline"/></svg>Offline mode</div>
+          <p class="hello">Good morning, Asha!</p>
+          <div class="gauge">
+            <svg viewBox="0 0 100 78" aria-hidden="true"><path class="g-bg" d="M18 70a40 40 0 1 1 64 0"/><path class="g-fg" d="M18 70a40 40 0 1 1 64 0" pathLength="100"/></svg>
+            <strong>82%</strong>
+            <div><b>41 of 50 classes</b><span>You can miss 4 more</span></div>
+          </div>
+          <div class="mark" id="s-card">
+            <div><b>Mark Attendance</b><span id="s-sub">Mark now</span></div>
+            <button id="s-mark" type="button" aria-label="Mark attendance in the demo"><svg aria-hidden="true"><use href="#i-print"/></svg></button>
+          </div>
+          <div class="receipt" id="s-receipt"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b id="r-title">Received by your teacher</b><span id="r-sub">You show as present on the teacher's phone.</span></div></div>
+          <div class="tabs" aria-hidden="true"><span class="now"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-cal"/></svg>Timetable</span><span><svg><use href="#i-chart"/></svg>Analytics</span><span><svg><use href="#i-person"/></svg>Profile</span></div>
+          <div class="facescan" id="s-face"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="55"/><circle class="prog" cx="60" cy="60" r="55" pathLength="100"/><path class="person" d="M60 30a17 17 0 0 1 17 17c0 12-8 21-17 21s-17-9-17-21a17 17 0 0 1 17-17zM28 98c3-16 16-23 32-23s29 7 32 23"/></svg></div><b id="f-text">Look straight and smile...</b></div>
+        </div></div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap classroom" id="classroom">
+    <div class="room" id="room">
+      <div class="desk"><svg aria-hidden="true"><use href="#i-radio"/></svg>Teacher's phone</div>
+      <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ul class="seats" id="seats" aria-hidden="true"></ul>
+      <p class="key"><span class="k-on"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Present <span class="k-off"></span>Not marked</p>
+    </div>
+    <div class="room-text">
+      <h2>Lose the network, keep the class</h2>
+      <p>The teacher's phone sends the class code over Bluetooth, and the students' phones answer. It starts with no internet. Turn it on and watch the marks reach the server.</p>
+      <button class="switch" id="net" type="button" role="switch" aria-checked="false"><span class="knob"></span><span>College internet: <b id="net-label">off</b></span></button>
+      <dl class="counts">
+        <div><dt>Teacher sees present</dt><dd id="c-teacher">0</dd></div>
+        <div><dt>Saved on the server</dt><dd id="c-server">0</dd></div>
+      </dl>
+      <p class="note" id="net-note" role="status">No internet. Marks stay on the phones until they can sync.</p>
+      <button class="btn btn-main" id="room-run" type="button">Run the class again</button>
+    </div>
+  </section>
+
+  <section class="checks" id="checks"><div class="wrap">
+    <h2>Try to mark someone who isn't there</h2>
+    <p class="lead">A mark goes through four checks. Pick an attempt and see which one stops it.</p>
+    <div class="attempts" id="attempts" role="group" aria-label="Choose an attempt">
+      <button type="button" aria-pressed="true" data-stop="4">In class, own phone</button>
+      <button type="button" aria-pressed="false" data-stop="0">On a friend's phone</button>
+      <button type="button" aria-pressed="false" data-stop="1">From the hostel</button>
+      <button type="button" aria-pressed="false" data-stop="2">With another face</button>
+      <button type="button" aria-pressed="false" data-stop="3">With another class's code</button>
+    </div>
+    <ol class="gates" id="gates">
+      <li><span class="gate"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><b>Phone</b><span>Each account is tied to one phone.</span></li>
+      <li><span class="gate"><svg aria-hidden="true"><use href="#i-radio"/></svg></span><b>Class code</b><span>Bluetooth has to pick up the teacher's phone.</span></li>
+      <li><span class="gate"><svg aria-hidden="true"><use href="#i-face"/></svg></span><b>Face</b><span>The scan must match the registered face.</span></li>
+      <li><span class="gate"><svg aria-hidden="true"><use href="#i-server"/></svg></span><b>Server</b><span>Checks the phone, code and result again.</span></li>
+    </ol>
+    <p class="verdict" id="verdict" role="status"></p>
+    <p class="small">Teachers can switch the face scan off for one class, and can always correct a mark by hand.</p>
+  </div></section>
+
+  <section class="wrap people" id="people">
+    <h2>Two apps and a web portal</h2>
+    <div class="teacher-row">
+      <div><h3>Teachers</h3>
+        <p>Start a class in two taps. The list fills in while you teach, even with the screen off, and you get a summary when the class ends.</p>
+        <p>Mark anyone Present, Absent or On Duty by hand, approve leave, and pull reports.</p></div>
+      <div class="summary" role="img" aria-label="Example class summary: 27 of 30 present, 3 absent">
+        <div class="s-head"><b>Class summary</b><span>CSE-A, Period 2</span></div>
+        <div class="s-bar"><i></i></div>
+        <div class="s-nums"><span><b>27</b> present</span><span><b>3</b> absent</span></div>
+        <ul><li>Farhan K<em>Absent</em></li><li>Meera S<em>Absent</em></li><li>Vikram R<em>Absent</em></li></ul>
+      </div>
+    </div>
+    <div class="other-rows">
+      <div><h3>Students and parents</h3><p>See when the teacher has received your mark, how many classes you can still miss, and where a leave or correction request stands. Parents can follow their own child's attendance.</p></div>
+      <div><h3>Admins and owners</h3><p>Manage students, staff, subjects and colleges from the app or a computer. Approve face registrations, and review suspicious activity and the audit log.</p></div>
+    </div>
+  </section>
+
+  <section class="get" id="download"><div class="wrap">
+    <div class="get-head"><h2>Try version 4.3.1</h2>
+      <p>This is a pre-release for testing. You need Android 7.0 or later, Bluetooth, and an account from a college that uses Smart Attend.</p></div>
+    <div class="apps">
+      <div class="app"><h3>Internzz Campus</h3><p>For students and parents</p>
+        <a class="btn btn-main" href="https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Campus-4.3.1-arm64.apk">Download Campus<small>73 MB</small></a>
+        <a class="alt" href="https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Campus-4.3.1-arm32.apk">Campus for older 32-bit phones</a></div>
+      <div class="app"><h3>Internzz Management</h3><p>For staff, admins and owners</p>
+        <a class="btn btn-main" href="https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Management-4.3.1-arm64.apk">Download Management<small>42 MB</small></a>
+        <a class="alt" href="https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.1/Internzz-Management-4.3.1-arm32.apk">Management for older 32-bit phones</a></div>
+    </div>
+    <details><summary>How to install, and moving from an older version</summary>
+      <ol><li>Open the downloaded file. If Android asks, allow your browser to install apps.</li>
+      <li>From 4.3.0, install over the old app. You stay signed in.</li>
+      <li>From anything older, let the Outbox sync, uninstall the old app, then install this one. Students need staff to use <b>Reset phone binding</b> once, and must register their face again with internet.</li></ol></details>
+    <div class="status">
+      <div><h3>Tested</h3><ul class="yes"><li>Two-way attendance on a Samsung phone in airplane mode, with a laptop as the second device</li><li>Class continues after the screen locks, Bluetooth restarts or the app is closed</li><li>140 automated tests</li></ul></div>
+      <div><h3>Still to test</h3><ul class="todo"><li>A full class syncing to the live server</li><li>A face scan mark on this version</li><li>A classroom with many phones</li><li>iPhone</li></ul></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Smart Attend is a final-year project by <a href="https://balaharish.netlify.app">Balaharish</a>. Names on this page are made up.</p>
+  <p><a href="https://github.com/balax-24/Internzz_attendance/blob/main/CHANGELOG.md">Changelog</a> <a href="https://github.com/balax-24/Internzz_attendance/issues">Report a problem</a></p>
+</div></footer>
+<script src="demo.js"></script>
+</body>
+</html>

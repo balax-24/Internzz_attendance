@@ -4,6 +4,8 @@
 
 Smart Attend takes college attendance over Bluetooth. A teacher starts a class, the students in the room mark themselves present, and the teacher sees each name appear. It works with or without internet.
 
+**[See it in action on the website](https://balax-24.github.io/Internzz_attendance/)**
+
 [![Release](https://img.shields.io/github/v/release/balax-24/Internzz_attendance?include_prereleases&label=release&color=0a55ea)](https://github.com/balax-24/Internzz_attendance/releases)
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-0a55ea)
 ![Built with Flutter](https://img.shields.io/badge/built%20with-Flutter-0a55ea)
