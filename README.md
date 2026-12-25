@@ -1,273 +1,116 @@
-# Internzz: Smart Attend Pro
+![Smart Attend: college attendance over Bluetooth](assets/banner.png)
 
-Smart Attend is a professional attendance and campus-operations platform built for colleges and universities. It combines a Flutter mobile app, a Next.js operator web portal, Supabase-backed role security, offline recovery, Face ID workflows, device binding, Bluetooth beacon presence checks, reports, notifications, and audit-ready administration.
+# Smart Attend
 
-Current mobile version: **4.1.2**
+Smart Attend takes college attendance over Bluetooth. A teacher starts a class, the students in the room mark themselves present, and the teacher sees each name appear. It works with or without internet.
 
----
+[![Release](https://img.shields.io/github/v/release/balax-24/Internzz_attendance?include_prereleases&label=release&color=0a55ea)](https://github.com/balax-24/Internzz_attendance/releases)
+![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-0a55ea)
+![Built with Flutter](https://img.shields.io/badge/built%20with-Flutter-0a55ea)
 
-## Key Features
+## Download
 
-### Presence Verification
+Smart Attend is two apps. Version 4.3.0 is a **pre-release** for testing.
 
-- **Staff session broadcast:** Faculty can start class sessions and broadcast attendance availability through Bluetooth beacon flows.
-- **Student scan flow:** Students mark attendance only through the approved session and class scope.
-- **Manual attendance:** Staff/admin/owner can mark Present, Absent, or OD when policy allows.
-- **Attendance history:** Students, parents, staff, admins, and owners get role-aware attendance views.
-- **Correction workflow:** Students can request attendance corrections; staff/admin/owner can review and approve/reject them.
+| App | For | Most phones (64-bit) | Older phones (32-bit) |
+|---|---|---|---|
+| **Internzz Campus** | Students and parents | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Campus-4.3.0-arm64.apk) | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Campus-4.3.0-arm32.apk) |
+| **Internzz Management** | Staff, admins and owners | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Management-4.3.0-arm64.apk) | [Download](https://github.com/balax-24/Internzz_attendance/releases/download/v4.3.0/Internzz-Management-4.3.0-arm32.apk) |
 
-### Security and Anti-Proxy Protection
+You need Android 7.0 or later, Bluetooth, and an account from a college that uses Smart Attend.
 
-1. **Device Binding:** Student accounts are tied to the registered device identity to reduce buddy marking.
-2. **Face ID / Face Registration:** Camera, ML Kit, and TFLite flows support face registration and verification.
-3. **Biometric Gate:** `local_auth` is used for device-level biometric confirmation where required.
-4. **Location and Permission Guardrails:** Bluetooth, location, camera, notification, and biometric permission flows use clearer education and recovery states.
-5. **Audit Logs:** Sensitive actions are logged for owner/admin review.
-6. **Secure Local State:** Sensitive identity/security paths use secure storage patterns instead of plain local fallback.
+<details>
+<summary><b>Installing, or moving from an older version</b></summary>
 
-### Role-Based Mobile App
+1. Open the downloaded file. If Android asks, allow your browser to install apps.
+2. If you have an older version, open its Outbox and let everything sync. Then uninstall it.
+3. Install the new app, sign in, and allow Bluetooth, location and notifications.
+4. Students: if a mark is refused as "another phone", ask a staff member to use **Reset phone binding** on your account. This is needed once, because 4.3.0 introduces a new permanent signing key.
 
-- **Student:** Attendance marking, history, analytics, leave/OD requests, correction requests, notifications, profile, virtual ID, and update checks.
-- **Staff:** Session start/end, live monitoring, manual attendance, leave review, fines, reports, notifications, outbox, and class operations.
-- **Admin:** College-level users, staff/student management, Face ID approval queue, suspicious activity, subjects, feature flags, reports, audit views, and settings.
-- **Owner:** Global dashboard across colleges, institution onboarding, global audit visibility, operations, reports, notifications, feature flags, and policy surfaces.
-- **Parent:** Linked-student overview, attendance visibility, notification inbox, and student status monitoring.
+Teachers and students in the same class must both use 4.3.0. Older versions cannot find its classes.
 
-### Offline and Sync Engine
+</details>
 
-- Local SQLite outbox for pending attendance and operational actions.
-- Offline attendance recovery when a staff session has not synced yet.
-- Retry and reconciliation flows for pending marks.
-- Clear outbox/status screens for staff and operator review.
+## How a class works
 
-### Smart Attend Operator OS
+```mermaid
+sequenceDiagram
+    participant T as Teacher's phone
+    participant S as Student's phone
+    participant C as College server
+    T->>S: Class code over Bluetooth
+    S->>S: Student marks attendance
+    S->>T: Presence code over Bluetooth
+    T->>T: Name shows as Present
+    T->>S: "Received by your teacher"
+    Note over T,S: Everything above works with no internet
+    T-->>C: Class and manual marks sync when online
+    S-->>C: Attendance syncs when online
+    C-->>C: Final check of phone, class and face result
+```
 
-The repo also includes `admin-portal/`, a Next.js web portal for staff, admins, and owners.
+Marks received over Bluetooth are labelled "via Bluetooth" on the teacher's screen until the server confirms them. The server always makes the final decision.
 
-- Role-gated dashboard routes.
-- Owner global access with institution/class scope filters.
-- Staff sessions, students, attendance logs, manual attendance, leaves, fines, notifications, reports, search, sync health, corrections, and campaigns.
-- Admin-only Face ID approvals, suspicious activity, audit logs, staff management, subjects, and settings.
-- Owner-only college onboarding and global institution visibility.
-- Tailwind CSS, shadcn-style primitives, lucide-react icons, Supabase Auth, and system/light/dark themes.
+## Features
 
-### Modern UI/UX
+**Students and parents**
+- Mark attendance, and see when the teacher's phone has received it
+- Attendance history, percentages and analytics
+- Leave, on-duty and correction requests
+- A parent view of the linked student's attendance
 
-- Premium Material 3 mobile UI.
-- Smart Attend branding with updated app icons and logo assets.
-- DM Sans body typography and Space Grotesk heading/metric helpers.
-- Shared design system widgets: app shell, headers, metric cards, status pills, gradient buttons, action tiles, timeline tiles, empty states, skeleton loading, and permission explainer sheets.
-- Light and dark mode support.
-- Polished role-specific dashboards and operational screens.
+**Teachers**
+- Live present and absent list during class, online or offline
+- Manual Present, Absent or On Duty for any student
+- The class keeps running with the screen off, and returns after an app restart
+- Class summary, reports, fines and leave approvals
 
----
+**Admins and owners**
+- Students, staff, subjects and colleges
+- Face registration approvals, suspicious activity and audit logs
+- A web portal for the same work on a computer
 
-## Tech Stack
+## Protection against proxy attendance
 
-### Mobile App
+| Check | What it does |
+|---|---|
+| Bluetooth class code | The student's phone has to pick up the teacher's phone to mark |
+| Phone binding | Each student account is tied to one phone |
+| Face verification | Compares the student with their registered face |
+| Server validation | Checks the phone, class code and time before accepting a mark |
+| Audit log | Records sensitive changes for admins to review |
 
-- **Framework:** Flutter / Dart
-- **Backend:** Supabase Auth, PostgreSQL, Realtime, Storage, and Edge Functions
-- **Push:** Firebase Cloud Messaging plus local notifications
-- **Offline:** SQLite through `sqflite`
-- **Security:** `flutter_secure_storage`, `local_auth`, `android_id`, `device_info_plus`, `crypto`
-- **Presence:** Bluetooth beacon support through `dchs_flutter_beacon`
-- **Face Flows:** Camera, Google ML Kit face detection, and TFLite
-- **Reports:** Excel, PDF, CSV/export-oriented flows
-- **UI:** Material 3, Google Fonts, Flutter Animate, SVG, Lottie, Font Awesome
+## Built with
 
-### Web Operator Portal
+| Part | Technology |
+|---|---|
+| Mobile apps | Flutter, with a native Android service in Kotlin for the class beacon |
+| Offline storage | SQLite on the phone, with a queue that syncs later |
+| Face matching | Google ML Kit and MobileFaceNet (TensorFlow Lite), on the phone |
+| Backend | Supabase: PostgreSQL with row-level security, and Edge Functions |
+| Notifications | Firebase Cloud Messaging |
+| Web portal | Next.js |
 
-- **Framework:** Next.js 16 App Router
-- **UI:** Tailwind CSS, shadcn-style components, lucide-react
-- **Theme:** `next-themes`
-- **Backend:** Shared Supabase project and role model
+## Testing status
 
-### Backend
+Version 4.3.0 passes 131 automated tests. The offline class flow was also tested on a Samsung phone in airplane mode, with a laptop acting as the second device.
 
-- Supabase migrations for attendance records, attempts, admin RLS, anti-proxy security, push tokens, fines, audit logs, corrections, delivery tracking, feature flags, operational events, subjects, colleges RLS, and notification/settings hardening.
-- Supabase Edge Function: `send-push`
+Still to be tested: a full class syncing to the live server, a face-verified mark on this version, a classroom with many phones, and iPhone.
 
----
+## Check your download
 
-## Core Dependencies
-
-- `supabase_flutter`: Supabase Auth, database, and realtime access
-- `firebase_core` / `firebase_messaging`: Push notification transport
-- `flutter_local_notifications`: Local notification display
-- `sqflite`: Offline persistence and outbox recovery
-- `flutter_secure_storage`: Secure local secrets/state
-- `dchs_flutter_beacon`: Bluetooth beacon flows
-- `android_id` / `device_info_plus`: Device identity support
-- `local_auth`: Biometric verification
-- `geolocator`: Location-aware checks
-- `camera`, `google_mlkit_face_detection`, `tflite_flutter`: Face registration and verification
-- `excel`, `pdf`, `share_plus`: Reports and exports
-- `google_fonts`, `flutter_animate`, `flutter_svg`, `lottie`: Premium UI layer
-
----
-
-## Project Structure
+Every app from 4.3.0 onwards is signed with the same key. Its SHA-256 certificate fingerprint is:
 
 ```text
-.
-|-- lib/
-|   |-- core/          # Constants, theme, permissions, shared app config
-|   |-- controllers/   # Stateful attendance and feature controllers
-|   |-- env/           # Generated environment bindings
-|   |-- models/        # Domain models and typed data objects
-|   |-- screens/       # Role and feature screens
-|   |   |-- analytics/
-|   |   |-- attendance/
-|   |   |-- auth/
-|   |   |-- dashboard/
-|   |   |-- leave/
-|   |   |-- notifications/
-|   |   |-- operations/
-|   |   |-- outbox/
-|   |   |-- parent/
-|   |   |-- profile/
-|   |   |-- reports/
-|   |   |-- search/
-|   |   |-- settings/
-|   |   `-- student/
-|   |-- services/      # Supabase, offline sync, security, push, reports, updates
-|   `-- widgets/       # Reusable app widgets and shared UI system
-|
-|-- admin-portal/
-|   `-- src/
-|       |-- app/        # Next.js routes for Operator OS
-|       |-- components/ # UI primitives, mode toggle, scope filter
-|       |-- hooks/      # Web hooks
-|       `-- lib/        # Access control, filters, Supabase clients
-|
-|-- supabase/
-|   |-- migrations/     # Database schema, RLS, security, feature tables
-|   `-- functions/      # Edge functions, including push delivery
-|
-|-- assets/             # Logos, icons, ML model, app assets
-|-- docs/               # Reports, role matrix, PRD tracker, developer guide
-`-- test/               # Focused Flutter regression tests
+89:99:8A:3F:AA:62:4B:FC:08:97:78:2C:BC:43:3B:1B:EE:56:8A:51:E6:95:47:CC:AB:E6:DB:9C:B7:53:72:EF
 ```
 
----
+To check a file, run `apksigner verify --print-certs <file>.apk`.
 
-## Setup
+## About
 
-### Mobile Requirements
+Smart Attend is a final-year project by [Balaharish](https://balaharish.netlify.app) ([@balax-24](https://github.com/balax-24)). This repository holds the downloads and release notes. The source code is in a private repository.
 
-- Flutter SDK
-- Android Studio / Android SDK
-- Xcode for iOS builds
-- Supabase project
-- Firebase project if push delivery is enabled
+Found a problem? [Open an issue](https://github.com/balax-24/Internzz_attendance/issues). Please leave out names, register numbers and photos of students.
 
-### Mobile Environment
-
-Client environment bindings live in `lib/env/`.
-
-Expected values:
-
-- Supabase URL
-- Supabase anon key
-- College beacon UUID
-
-Never place service-role keys or Firebase private keys inside the Flutter app.
-
-### Run Mobile App
-
-```bash
-flutter pub get
-flutter run
-```
-
-### Build Android APK
-
-```bash
-flutter build apk --release
-```
-
-Generated APK:
-
-```text
-build/app/outputs/flutter-apk/app-release.apk
-```
-
-For production signing, create `android/key.properties` and point it to your release keystore. Local test builds can still install using the fallback debug keystore configuration.
-
----
-
-## Admin Portal Setup
-
-```bash
-cd admin-portal
-npm install
-```
-
-Create `admin-portal/.env.local`:
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
-
-Run locally:
-
-```bash
-npm run dev
-```
-
-Build:
-
-```bash
-npm run build
-```
-
----
-
-## Backend Notes
-
-Apply Supabase migrations from `supabase/migrations/` in order.
-
-Push delivery requires:
-
-- `FCM_PROJECT_ID`
-- `FCM_SERVICE_ACCOUNT_JSON`
-- deployed Supabase Edge Function: `send-push`
-
-Privileged roles are intended to be preprovisioned. Student self-registration happens in the app; staff, admin, and owner accounts should be created/administered through trusted operator flows or manual SQL.
-
----
-
-## Quality Commands
-
-```bash
-flutter analyze
-flutter test
-```
-
-Admin portal:
-
-```bash
-cd admin-portal
-npm run build
-```
-
----
-
-## APK Download
-
-Download the latest published APK from GitHub releases:
-
-[Download the Latest APK](https://github.com/balax-24/Internzz_attendance/releases/latest)
-
----
-
-## Author
-
-<div align="center">
-
-Made with love by [Balaharish](https://balaharish.netlify.app)  
-GitHub: [Balax-24](https://github.com/balax-24)
-
-</div>
+See the [changelog](CHANGELOG.md) for what changed in each version.
